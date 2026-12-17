@@ -48,7 +48,7 @@
 - **סטטוס אישור:** Approved / Proposed
 - **קובץ:** `design/screens/SCREEN-01.png`
 
-![SCREEN-01 — [שם המסך]](../design/screens/SCREEN-01.png)
+![SCREEN-01 — [שם המסך]](design/screens/SCREEN-01.png)
 
 ### מסך 02 — [שם המסך]
 - **מזהה:** SCREEN-02
@@ -57,7 +57,7 @@
 - **סטטוס אישור:** Approved / Proposed
 - **קובץ:** `design/screens/SCREEN-02.png`
 
-![SCREEN-02 — [שם המסך]](../design/screens/SCREEN-02.png)
+![SCREEN-02 — [שם המסך]](design/screens/SCREEN-02.png)
 
 > שכפל את מקטע המסך לפי הצורך. ודא שכל קובץ תמונה קיים ושהוא אכן מייצג את גרסת העיצוב שאושרה. אם לא נוצרו תמונות בפועל, כתוב זאת במפורש ורשום את הנכסים החסרים; אל תציג placeholder כאילו הוא עיצוב אמיתי.
 
