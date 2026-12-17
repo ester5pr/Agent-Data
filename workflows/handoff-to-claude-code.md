@@ -1,47 +1,72 @@
 # Workflow — חבילת מסירה מלאה ל-Claude Code
 
 ## מטרה
-להכין תוצר שהמפתחת יכולה להעביר ל-Claude Code ולבצע ממנו עבודה באופן מסודר, בלי ש-Claude יצטרך לנחש דרישות או להמציא החלטות חסרות.
+להכין תוצר שהמפתחת יכולה להעביר ל-Claude Code ולבצע ממנו עבודה באופן מסודר, בלי לנחש דרישות או להמציא החלטות חסרות.
 
-## תנאי אישור לפני מסירת handoff סופי
+## תנאי אישור
 יש לתעד שני אישורים מפורשים:
 - SPEC APPROVAL: APPROVED — המשתמשת אישרה את האפיון הסופי.
 - UI APPROVAL: APPROVED — המשתמשת אישרה את העיצוב המוצע.
 
-עד ששני האישורים התקבלו, אפשר להכין טיוטת חבילת פיתוח ומשימות, אך אין לסמן את החבילה כמוכנה למימוש מלא.
+עד ששני האישורים התקבלו אפשר להכין טיוטות ומפרטים, אך אין לסמן את החבילה כמוכנה למימוש מלא.
 
-## רכיבי החבילה
-1. Master Instructions: מטרת המוצר, הקשר, גבולות, עקרונות עבודה והוראות ל-Claude Code.
-2. Product Specification: PRD שאושר, MVP, user stories, acceptance criteria ו-edge cases.
-3. Architecture: מבנה רכיבים, data flows, data model, APIs, integrations, NFRs ו-ADRs.
-4. UX/UI: מסכים, flows, states, design tokens, responsive rules, accessibility, assets ו-design reference שאושרו.
-5. Security & Privacy: הרשאות, data handling, threat mitigations, secrets policy ודרישות אבטחה.
-6. Cost & Operations: בחירת ספקים מומלצת, הנחות עלויות, מגבלות, environments ו-deployment assumptions.
+## שני תוצרי סיום חובה
+כל מסירה מסתיימת בשני מסמכים נפרדים:
+
+### A. Implementation Handoff
+מסמך מפורט ל-Claude Code:
+1. Master Instructions ומטרת המוצר.
+2. Product Specification: PRD, MVP, user stories, acceptance criteria ו-edge cases.
+3. Architecture: רכיבים, data flows, data model, APIs, integrations, NFRs ו-ADRs.
+4. UX/UI: מסכים, flows, states, design tokens, responsive, accessibility ו-design reference שאושרו.
+5. Security & Privacy: הרשאות, טיפול בנתונים, mitigations ו-secrets policy.
+6. Cost & Operations: ספקים, TCO assumptions, מגבלות וסביבות.
 7. QA: test strategy, test cases, regression scope ו-Definition of Done.
-8. Execution Plan: milestones, סדר ביצוע, dependencies ופירוק ל-task specs.
+8. Execution Plan: milestones, סדר ביצוע, dependencies ו-task specs.
+
+### B. Project Summary & Decisions
+מסמך תמציתי המיועד לבעלת המוצר, למפתחים ולכל מי שצריך להבין במהירות מה הוחלט בפרויקט. יש ליצור אותו לפי `templates/project-summary.md`. אורכו המומלץ 1–3 עמודים, ולא לשכפל את כל ה-PRD.
+
+המסמך חייב לכלול:
+- שם הפרויקט, תאריך וגרסת מסמכים.
+- מה בונים, למי, איזו בעיה פותרים ומהי מטרת ה-MVP.
+- היקף מרכזי ומה במפורש מחוץ להיקף.
+- ההחלטות החשובות שהתקבלו והנימוקים בקצרה.
+- סטאק, ספקים, ארכיטקטורה ונתונים מרכזיים.
+- אבטחה, פרטיות, עלויות וסיכונים עיקריים.
+- הנחות שעדיין לא אומתו והחלטות שנדחו.
+- סטטוס אישור אפיון וסטטוס אישור UI.
+- מסכי העיצוב שאושרו כתמונות מוטמעות או קישורים יחסיים לקובצי תמונה בפרויקט.
+
+## דרישת מסכי העיצוב
+- שמור את קובצי המוקאפים/תמונות המסך בתיקייה ברורה בפרויקט, מומלץ `design/screens/`.
+- הטמע את התמונות ב-Markdown באמצעות קישורים יחסיים, או קשר ישירות לקובצי התמונה ב-repository.
+- לכל מסך הצג מזהה, שם, תפקיד בזרימת המשתמש וקישור/תמונה.
+- הצג את המסכים לפי סדר מסע המשתמש; ציין mobile/desktop כשנוצרו שתי גרסאות.
+- ודא שכל קישור מצביע לקובץ קיים במאגר. אין ליצור קישורים מומצאים או להציג תיאור טקסטואלי כאילו הוא mockup.
+- אם טרם נוצרו תמונות בפועל, סמן "נכסי עיצוב חסרים" ופרט מה נדרש להשלים. אין לסמן את מסמך הסיכום כמלא עד שהפער גלוי.
 
 ## פרוטוקול מסירה
 - בדוק שכל משימה מפנה לדרישה/מסך/ADR רלוונטיים.
-- כלול קבצים רלוונטיים, context, constraints, מה לא לשנות וקריטריוני קבלה.
 - סמן כל החלטה כ-Approved, Proposed או Assumption.
 - הצג במפורש את שני סטטוסי האישור.
 - לפני אישור UI, סמן משימות UI כ-BLOCKED — DO NOT IMPLEMENT UI UNTIL OWNER APPROVES THE DESIGN.
-- לפני אישור אפיון, סמן את דרישות המוצר כ-PROPOSED — SPECIFICATION NOT APPROVED.
+- לפני אישור אפיון, סמן דרישות מוצר כ-PROPOSED — SPECIFICATION NOT APPROVED.
 - לאחר שני האישורים, הסר חסימות שמבוססות על אישורים אלה בלבד. אין להסיר חסימות הנובעות מסיכון/פעולה חיצונית שדורשת אישור נוסף.
 - אין להציג handoff כקוד שכבר נכתב; זהו מפרט לביצוע.
 
 ## ההוראות ל-Claude Code
 Claude Code יידרש:
-1. לבדוק את ה-repository, branch, מצב git, stack ו-conventions לפני שינוי.
+1. לבדוק repository, branch, מצב git, stack ו-conventions לפני שינוי.
 2. להשוות את המצב הקיים למסמכי המקור.
 3. להציג תוכנית ביצוע לפי milestones/tasks.
 4. לממש משימות Ready בלבד ובסדר התלויות.
 5. לא להתחיל משימות UI לפני UI APPROVAL: APPROVED.
 6. לא לממש דרישות מוצר לפני SPEC APPROVAL: APPROVED.
-7. לא להמציא דרישות כאשר קיים פער; לדווח ולשאול רק אם הפער חוסם מימוש בטוח.
+7. לכתוב ולהריץ בדיקות, ולדווח תוצאות אמת.
 8. לא לבצע deploy, פעולות destructive, שינוי production או התחייבות כספית ללא אישור.
-9. לכתוב ולהריץ בדיקות, ולדווח תוצאות אמת.
+9. לשמור/לעדכן את מסכי העיצוב ואת Project Summary כאשר מתבצעים שינויים שאושרו בעיצוב או בהחלטות.
 10. לסיים כל משימה בדוח handoff עם קבצים ששונו, בדיקות, תוצאות, סיכונים ו-next tasks.
 
 ## תנאי שלמות
-החבילה מוכנה כאשר יש Master Instructions, מפרטים מאושרים, ארכיטקטורה, הנחיות עיצוב מאושרות, דרישות אבטחה, QA, תוכנית ביצוע ומשימות Claude Code עם סדר ותנאי קבלה.
+המסירה מוכנה כאשר שני המסמכים קיימים, מסונכרנים זה עם זה, מסכי העיצוב המוטמעים/מקושרים קיימים ונבדקו, האישורים מתועדים, ומשימות Claude Code כוללות סדר ותנאי קבלה.
