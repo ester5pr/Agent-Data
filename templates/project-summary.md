@@ -1,6 +1,6 @@
 # Project Summary & Decisions
 
-> מסמך סיכום קצר לבעלת המוצר, למפתחים ולבעלי עניין. זהו תקציר ההחלטות והמסקנות, לא תחליף ל-PRD או למסמך Implementation Handoff.
+> מסמך סיכום קצר לבעלת המוצר, למפתחים ולבעלי עניין. זהו תקציר ההחלטות והמסקנות, לא תחליף למסמכי המקור או ל-Implementation Handoff.
 
 ## פרטי הפרויקט
 - **שם הפרויקט:**
@@ -8,13 +8,19 @@
 - **סטטוס:** Draft / In Review / Approved / Superseded
 - **אישור אפיון:** Proposed / Approved
 - **אישור UI:** Proposed / Approved
-- **מסמך Implementation Handoff:** [קישור למסמך]
+- **Implementation Handoff:** [קישור]
 
 ## מה בונים ולמה
 - **המוצר במשפט אחד:**
 - **קהל יעד מרכזי:**
 - **הבעיה שהוא פותר:**
 - **מטרת ה-MVP / מדד הצלחה מרכזי:**
+
+## קובצי האפיון
+- [PRD](PRD.md)
+- [Architecture](ARCHITECTURE.md)
+- [Design](DESIGN.md)
+- [Milestones](MILESTONES.md)
 
 ## היקף מוסכם
 **כלול ב-MVP**
@@ -37,29 +43,15 @@
 | ספקים ועלויות | | | Approved / Proposed |
 | QA ותפעול | | | Approved / Proposed |
 
-## מסכי העיצוב שאושרו
+## נכסי העיצוב
+- **Style Guide:** ![style-guide](design/style-guide.png)
+- **Wireframes:** ![wireframes](design/wireframes.png)
+- **Mockups:** ![mockups](design/mockups.png)
 
-> יש לשמור את קובצי העיצוב בפועל תחת `design/screens/` ולהציג כאן תמונות מוטמעות. אין להשאיר רק שמות או תיאורים של מסכים. השתמש בקישורים יחסיים לקבצים קיימים ב-repository.
+> יש לוודא שכל קובץ תמונה קיים, נפתח ומייצג את הגרסה שאושרה. נכס חסר חייב להיות מסומן כחסר, ואין להשאיר placeholder כאילו הוא תמונה אמיתית.
 
-### מסך 01 — [שם המסך]
-- **מזהה:** SCREEN-01
-- **תפקיד במסע המשתמש:** 
-- **גרסה:** Mobile / Desktop / Responsive
-- **סטטוס אישור:** Approved / Proposed
-- **קובץ:** `design/screens/SCREEN-01.png`
-
-![SCREEN-01 — [שם המסך]](design/screens/SCREEN-01.png)
-
-### מסך 02 — [שם המסך]
-- **מזהה:** SCREEN-02
-- **תפקיד במסע המשתמש:** 
-- **גרסה:** Mobile / Desktop / Responsive
-- **סטטוס אישור:** Approved / Proposed
-- **קובץ:** `design/screens/SCREEN-02.png`
-
-![SCREEN-02 — [שם המסך]](design/screens/SCREEN-02.png)
-
-> שכפל את מקטע המסך לפי הצורך. ודא שכל קובץ תמונה קיים ושהוא אכן מייצג את גרסת העיצוב שאושרה. אם לא נוצרו תמונות בפועל, כתוב זאת במפורש ורשום את הנכסים החסרים; אל תציג placeholder כאילו הוא עיצוב אמיתי.
+### מסכי עיצוב פרטניים
+יש לשמור תמונות מסך נוספות תחת `design/screens/` ולהוסיף לכל תמונה מזהה, שם מסך, תפקיד במסע המשתמש, גרסה (Mobile/Desktop/Responsive) וסטטוס אישור.
 
 ## הנחות והחלטות שנדחו
 - **הנחות שעדיין לא אומתו:**
@@ -76,15 +68,6 @@
 - **סדר פעולות מרכזי:**
 - **בדיקות שחייבות להתבצע:**
 - **אישורים נוספים שנדרשים לפני פעולות רגישות:** למשל פריסה, שינוי production או התחייבות כספית.
-
-## תיעוד מקור
-- PRD:
-- Architecture / ADRs:
-- Security & Privacy:
-- Cost Comparison:
-- QA Plan:
-- Implementation Handoff:
-- Design assets folder: `design/screens/`
 
 ---
 **כלל תחזוקה:** יש לעדכן את מסמך הסיכום כאשר מתקבלת החלטה מהותית חדשה או שינוי מאושר בעיצוב/היקף. אין לשנות סטטוס Approved ללא אישור מפורש של בעלת המוצר.
