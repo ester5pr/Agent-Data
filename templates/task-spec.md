@@ -3,8 +3,12 @@
 - Task ID:
 - Title:
 - Priority:
-- Status:
+- Status: Proposed / Ready / Blocked / Done
 - Related PRD requirement / ADR:
+- Related screen / UX flow:
+- Design reference/version:
+- Design approval status: Approved / Proposed / Not Applicable
+- Implementation gate: Ready / BLOCKED — DO NOT IMPLEMENT UI UNTIL OWNER APPROVES DESIGN
 
 ## Goal
 מה התוצאה המדויקת של המשימה?
@@ -38,7 +42,7 @@
 - [ ] Lint/typecheck/build:
 
 ## Safety
-אין לבצע deploy / שינוי production / מחיקה / שינוי schema הרסני ללא אישור.
+אין לבצע deploy / שינוי production / מחיקה / שינוי schema הרסני ללא אישור. אין לממש UI כאשר Design approval status אינו Approved.
 
 ## Definition of Done
 
